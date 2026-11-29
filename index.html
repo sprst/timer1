@@ -7,16 +7,17 @@ Copyright (c) 2026 seed
 <html lang=ja>
     <head>
         <meta charset=utf-8>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="色々な機能が備わったWebタイマーです。">
-        <title>Online Digital Timer v1.17.0</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="preconnect" href="https://seedfont.github.io" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap">
-        <link rel="stylesheet" href="https://seedfont.github.io/mahg-sans-digit-tnum/dist/400/swap.css">
-        <link rel="stylesheet" href="https://seedfont.github.io/mahg-sans-digit-tnum/dist/700/swap.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="色々な機能が備わったWebタイマーです。" />
+        <title>Online Digital Timer v1.18.0</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://seedfont.github.io" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" />
+        <link rel="stylesheet" href="https://seedfont.github.io/mahg-sans-digit-tnum/dist/400/swap.css" />
+        <link rel="stylesheet" href="https://seedfont.github.io/mahg-sans-digit-tnum/dist/700/swap.css" />
+        <link rel="stylesheet" href="./timer_dev_MahgSansDigit.css" />
         <style>
             html{
                 width:100vw;
@@ -47,16 +48,34 @@ Copyright (c) 2026 seed
                 align-items:center;
             }
             #timer_grtop.mahg-actv{
-                font-family:mahg-sans-digit;
+                font-family:mahg-sans-digit,sans-serif;
                 padding-top:16px;
                 padding-bottom:80px;
                 zoom:1.06; /*ceil(122/116*100)/100*/
             }
             #timer_grtop.roboto-actv{
-                font-family:Roboto,Arial;
+                font-family:Roboto,sans-serif;
                 padding-top:64px;
                 padding-bottom:96px;
                 zoom:1;
+            }
+            #timer_grtop.arial-actv{
+                font-family:Arial,sans-serif;
+                padding-top:64px;
+                padding-bottom:96px;
+                zoom:1;
+            }
+            #timer_grtop.notojp-actv{
+                font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif;
+                padding-top:64px;
+                padding-bottom:96px;
+                zoom:1;
+            }
+            #timer_grtop.sans-actv{
+                font-family:sans-serif;
+                padding-top:64px;
+                padding-bottom:96px;
+                zoom:1; /*自分で調節させる(大サボり)*/
             }
             #timer_grtop.mono-actv{
                 font-family:monospace;
@@ -64,20 +83,14 @@ Copyright (c) 2026 seed
                 padding-bottom:96px;
                 zoom:1.02; /*ceil(118/116*100)/100*/
             }
-            #timer_grtop.arial-actv{
-                font-family:Arial;
+            #timer_grtop.serif-actv{
+                font-family:serif;
                 padding-top:64px;
                 padding-bottom:96px;
-                zoom:1;
+                zoom:1; /*自分で調節させる(大サボり)*/
             }
-            #timer_grtop.notojp-actv{
-                font-family:'Noto Sans JP';
-                padding-top:64px;
-                padding-bottom:96px;
-                zoom:1;
-            }
-            #timer_grtop.sans-actv{
-                font-family:sans-serif;
+            #timer_grtop.sysui-actv{
+                font-family:system-ui;
                 padding-top:64px;
                 padding-bottom:96px;
                 zoom:1; /*自分で調節させる(大サボり)*/
@@ -273,6 +286,10 @@ Copyright (c) 2026 seed
                 overflow-wrap:break-word;
                 word-break:break-all;
             }
+            .logPreElement{
+                font-family:sans-serif;
+                font-size:0.75rem;
+            }
             a{
                 color:#1478a8
             }
@@ -325,6 +342,7 @@ Copyright (c) 2026 seed
                         <button onclick="btnpress('.qm1,.qm2');template_lim(0,1,0,true)" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>+1分</button>
                         <button onclick="btnpress('.qm1,.qm2');template_lim(0,5,0,true)" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>+5分</button>
                         <button onclick="btnpress('.qm1,.qm2');template_lim(0,10,0,true)" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>+10分</button>
+                        <button onclick="timer_renderchange();" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>表記更新</button>
                     </span>
                 </div>
             </div>
@@ -416,10 +434,12 @@ Copyright (c) 2026 seed
                                 <span style="font-size:16px;align-items:center;display:flex;flex-wrap:wrap;">
                                     <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="mahg-actv" checked />Mahg Sans Digit</label>
                                     <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="roboto-actv" />Roboto</label>
-                                    <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="mono-actv" />MonoSpace</label>
                                     <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="arial-actv" />Arial</label>
                                     <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="notojp-actv" />Noto Sans JP</label>
                                     <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="sans-actv" />Sans Serif</label>
+                                    <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="mono-actv" />MonoSpace</label>
+                                    <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="serif-actv" />Serif</label>
+                                    <label style="display:flex;align-items:center;white-space:nowrap;"><input type="radio" name="timerfont" value="sysui-actv" />System UI</label>
                                 </span>
                             </form>
                         </details>
@@ -869,8 +889,20 @@ Copyright (c) 2026 seed
                                     <summary>v1.17.0</summary>
                                     <ul>
                                         <li><p>タイマー位置調整</p></li>
-                                        <li><p>CC BY 4.0 LicenseからApache 2.0 Licenseへ移行</p></li>
+                                        <li><p>CC BY 4.0 LicenseからApache License 2.0へ移行</p></li>
                                         <li><p>その他小規模変更</p></li>
+                                    </ul>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>v1.18.0</summary>
+                                    <ul>
+                                        <li><p>バグ修正</p></li>
+                                        <li><p>その他軽微な修正</p></li>
+                                        <p>とにかく色々と修正しまくった。面倒。</p>
+                                        <li><p>WorkerとWindowの基準時間ズレバグ修正</p></li>
+                                        <p>タイマーの時間がとにかくズレるバグを修正しました。(計測では最長0.3秒ズレ程度だったので気づきませんでした)</p>
                                     </ul>
                                 </details>
                             </li>
@@ -878,11 +910,11 @@ Copyright (c) 2026 seed
                     </details>
                     <p> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </p>
                     <p>© Online Digital Timer 2026 seed</p>
-                    <p>このプログラムは、Apache 2.0 Licenseにより公開されています。</p>
+                    <p>このプログラムは、Apache License 2.0により公開されています。</p>
                     <p>プログラムの学習に使ったり、このタイマーをベースにして新しいものを作ったり...</p>
                     <p>色々な使い方ができますので楽しんで使ってください！</p>
                     <details>
-                        <summary>なぜ、わざわざApache 2.0 License?</summary>
+                        <summary>なぜ、わざわざApache License 2.0?</summary>
                         <p>それは、著作権の学習になればいいかなと思ったからです。</p>
                         <p>別にクレジットを書いてほしいとは何一つ思っていませんが、著作権表記を実際に練習してもらって実感するのがいいかなと思ったからです。</p>
                         <p>練習や学習にでも役立てていただけると嬉しいです。</p>
@@ -908,7 +940,7 @@ Copyright (c) 2026 seed
         <script>
             //最初の方にタイマー非依存処理を書いておく。
             const constant={
-                title:"Online Digital Timer v1.17.0",
+                title:"Online Digital Timer v1.18.0",
                 titlechange_add2_ts:{
                     none:["",""],
                     ltgt:["<",">"],
@@ -933,6 +965,15 @@ Copyright (c) 2026 seed
                 }
                 return re
             }
+            function cdround(n,cfse,rlim=Infinity){
+                if (cfse[2]===0)return null
+                const max=Math.ceil(Number(((cfse[1]-cfse[0])/cfse[2]).toPrecision(12)))-1
+                if (max<0)return null
+                const last=Number((cfse[0]+max*cfse[2]).toPrecision(12))
+                if (cfse[2]>0?(n<=cfse[0]-rlim||n>=last+rlim):(n>=cfse[0]+rlim||n<=last-rlim)) return null
+                const idx=Math.min(max,Math.max(0,Math.floor(Number(((n-cfse[0])/cfse[2]).toPrecision(12))+0.5)))
+                return Number((cfse[0]+idx*cfse[2]).toPrecision(12))
+            }
             const logel={
                 print:document.getElementById("log_print")
             }
@@ -944,8 +985,9 @@ Copyright (c) 2026 seed
                 const a=authts[author]??"Anonymous"
                 const p=document.createElement("pre")
                 const m=msg.replace(/\n/g,"<br>").replace(/\t/g,"&#x09;")
+                p.classList.add("logPreElement")
                 logel.print.insertBefore(p,logel.print.firstElementChild)
-                p.innerHTML=`[${t.toLocaleTimeString()}:${t.getMilliseconds()}<sp-e s=4 mirror>:</sp-e>${a}] ${msg}`
+                p.innerHTML=`[${t.toLocaleTimeString()}:${t.getMilliseconds()}<sp-e s=4 mirror>:</sp-e>${a}] ${m}`
             }
             let wakeLock=null
             async function reqWakeLock(){
@@ -1250,29 +1292,26 @@ Copyright (c) 2026 seed
             async function timer_finish(renderMode,activer){
                 const startTime=performance.now()
                 timer.top.style.opacity=0.2
-                await new Promise(async r=>{
-                    for (let i=0;i<65536;i++){
-                        let played=false
-                        const audio=sounds[cf.usesoundcode]
-                        const promise_=playsound(audio).then(()=>{played=true})
-                        await new Promise(r2=>{
-                            const stop=setInterval(()=>{
-                                const t=(performance.now()-startTime)/1000
-                                timer_render(Math.trunc(t),renderMode,activer,"経過時間")
-                                if (maincache.finished||played||(t>cf.repeattime_s)){
-                                    stopsound(audio)
-                                    clearInterval(stop)
-                                    r2()
-                                }
-                            },100)
-                        })
-                        if (!played||maincache.finished){
-                            stopsound(audio)
-                            break
-                        }
+                for (let i=0;i<65536;i++){
+                    let played=false
+                    const audio=sounds[cf.usesoundcode]
+                    const promise_=playsound(audio).then(()=>{played=true})
+                    await new Promise(r2=>{
+                        const stop=setInterval(()=>{
+                            const t=(performance.now()-startTime)/1000
+                            timer_render(Math.trunc(t),renderMode,activer,"経過時間")
+                            if (maincache.finished||played||(t>cf.repeattime_s)){
+                                stopsound(audio)
+                                clearInterval(stop)
+                                r2()
+                            }
+                        },100)
+                    })
+                    if (!played||maincache.finished){
+                        stopsound(audio)
+                        break
                     }
-                    r()
-                })
+                }
                 timer.top.style.opacity=1
                 timer_render(0,renderMode,activer)
                 //console.log("end",(performance.now()-startTime)/1000)
@@ -1360,7 +1399,8 @@ Copyright (c) 2026 seed
                 return [rendermode,active]
             }
             function timer_cdsound(time){
-                const t=Math.round(time)
+                //const t=Math.round(time)
+                const t=cdround(time,cf.countdown_sec,0)
                 if (cf.countdownSoundActive&&maincache.cdnotplayed.includes(t)){
                     maincache.cdnotplayed.splice(maincache.cdnotplayed.indexOf(t),1)
                     playsound(sounds.countdown1)
@@ -1448,22 +1488,31 @@ Copyright (c) 2026 seed
                 self.timer_worker_stop;
                 self.timer_worker_score;
                 /**@param conf {{rendmode:number,activer:number}}*/
-                function timer_worker(conf){
-                    
+                async function timer_worker(conf){
+                    //const v=await mget({cmd:"cf_get",cmd_k:"timerScore"})-((performance.now()-await mget({cmd:"maincache_get",cmd_k:"start"}))/1000)
+                    await mget({cmd:"timer_progtime_calc"}).then(v=>console.log("worker_start_timing: time:",v))
+                    //console.log("worker_start_timing: time:",performance.now(),v)
                     timer_worker_stop=setInterval(async ()=>{
-                        const score=await mget({cmd:"cf_get",cmd_k:"timerScore"})-((performance.now()-await mget({cmd:"maincache_get",cmd_k:"start"}))/1000)
+                        //const score=await mget({cmd:"cf_get",cmd_k:"timerScore"})-((performance.now()-await mget({cmd:"maincache_get",cmd_k:"start"}))/1000)
+                        const score=await mget({cmd:"timer_progtime_calc"})
                         self.timer_worker_score=score
                         mget({cmd:"timer_sound_play",config:{sec:score}})
                         mget({cmd:"timer_worker_render_run",config:[score,conf.rendmode,conf.activer]})
                         if (score<=0||await mget({cmd:"maincache_get",cmd_k:"stoped"})){
                             timer_worker_stopfunc()
                         }
-                    },100)
+                    },50)
                 }
-                function timer_worker_stopfunc(){
+                async function timer_worker_stopfunc(){
+                    if (timer_worker_stop==null){console.log("timer_stop_block");return false}
                     clearInterval(timer_worker_stop)
-                    mget({cmd:"timer_stop",cmd_v:timer_worker_score})
+                    timer_worker_stop=null
+                    //const s=await mget({cmd:"cf_get",cmd_k:"timerScore"})-((performance.now()-await mget({cmd:"maincache_get",cmd_k:"start"}))/1000)
+                    const s=await mget({cmd:"timer_progtime_calc"})
+                    console.log("Enter:",s)
+                    mget({cmd:"timer_stop",cmd_v:s/*timer_worker_score*/})
                     mget({cmd:"maincache_change",cmd_k:"stoped",cmd_v:true})
+                    return true
                 }
                 //self.postMessage({cmd:"cf_get",cmd_k:"active"})
                 (async function(){
@@ -1480,6 +1529,7 @@ Copyright (c) 2026 seed
             const _worker_cache={
                 timer_main:{
                     lastscore:undefined,
+                    stopcode:false,
                 },
             }
             function _wrelv(msgev){
@@ -1489,9 +1539,9 @@ Copyright (c) 2026 seed
                 relv(msgev.data.returnVal??msgev.data.cmd_v)
                 delete _wget_dt.relvstack[rcode]
             }
-            function wget(data){//worker message data get
+            function wget(data,_debug=false){//worker message data get
                 const i=_wget_dt.i++
-                const d={...data,...{respCode:i,type:"default"}}
+                const d={...data,...{respCode:i,type:_debug===true?"debug":"default"}}
                 return new Promise(function(relv){
                     _wget_dt.relvstack[i]=relv
                     worker.postMessage(d)
@@ -1526,19 +1576,26 @@ Copyright (c) 2026 seed
                             worker.postMessage({type:"resp",returnVal:timer_worker_render(conf),respCode:e.data.respCode??0})
                             break;
                         }
+                        case "timer_progtime_calc":{
+                            worker.postMessage({type:"resp",returnVal:cf.timerScore-((performance.now()-maincache.start)/1000),respCode:e.data.respCode??0})
+                            break;
+                        }
                         case "timer_stop":{
                             console.log("stop_code")
                             _worker_cache.timer_main.lastscore=e.data.cmd_v
+                            _worker_cache.timer_main.stopcode=true
+                            worker.postMessage({type:"resp",returnVal:true,respCode:e.data.respCode??0})
                             break;
                         }
                         case "timer_sound_play":{
                             const conf=e.data.config
-                            if(conf.sec){
+                            if(conf.sec!=undefined){
                                 timer_cdsound(conf.sec)
                                 worker.postMessage({type:"resp",returnVal:true,respCode:e.data.respCode??0})
                             }else{
                                 worker.postMessage({type:"resp",returnVal:false,respCode:e.data.respCode??0})
                             }
+                            worker.postMessage({type:"resp",returnVal:true,respCode:e.data.respCode??0})
                             break;
                         }
                         default:{
@@ -1610,8 +1667,10 @@ Copyright (c) 2026 seed
                 }
                 maincache.stoped=false
                 maincache.finished=false
-                let lastscore
+                let lastscore;
                 _worker_cache.timer_main.lastscore=undefined; //let lastscoreの代替(Web Workersの前に使われてたもの)
+                _worker_cache.timer_main.stopcode=false;
+                console.log("start_timing: time:",performance.now(),cf.timerScore-((performance.now()-maincache.start)/1000));
                 `＜警告＞
                     下のコード(v1.15以前のタイマー制御コード)は絶対に削除するな！！
                     開発でGithubの履歴を見るのは非常に面倒だからやめておけ
@@ -1643,18 +1702,18 @@ Copyright (c) 2026 seed
                 wget({cmd:"timer_start",config:{rendmode:r,activer:active}})
                 await new Promise(r=>{
                     const stop=setInterval(()=>{
-                        if (maincache.stoped){
+                        if (maincache.stoped&&_worker_cache.timer_main.stopcode){
                             clearInterval(stop)
                             r()
                         }
-                    },100)
+                    },50)
                 })
                 
                 lastscore=_worker_cache.timer_main.lastscore //全部書き直すの大変だからlastscoreに代入している。
-                
+                console.log("LastScore:",lastscore)
                 if (lastscore===undefined)return;
                 relWakeLock()
-                maincache.sub=(cf.timerScore-lastscore)*1000
+                maincache.sub=Math.max(maincache.sub,(cf.timerScore-lastscore)*1000)
                 //console.log("maincache sub:",maincache.sub)
                 if (lastscore<=0.1){
                     timer_render(0,r,active)
@@ -1921,7 +1980,7 @@ Copyright (c) 2026 seed
             setel.font.addEventListener("input",e=>{
                 if (e.target.name==="timerfont"){
                     cf.fontclass=e.target.value
-                    timer.grtop.classList.remove("mahg-actv","roboto-actv","mono-actv","arial-actv","notojp-actv","sans-actv")
+                    timer.grtop.classList.remove("mahg-actv","roboto-actv","arial-actv","notojp-actv","sans-actv","mono-actv","serif-actv","sysui-actv")
                     timer.grtop.classList.add(cf.fontclass)
                 }
             })
@@ -1956,22 +2015,19 @@ Copyright (c) 2026 seed
                     }
                     cdreset()
                     cf.timerScore=h2*3600+m2*60+s2
-                    timeLimitArrange(false)
+                    timeLimitArrange(false,true)
                     if (maincache.stoped){
                         if (!timer_main_boot(true)){
                             return
                         }
                     }
-                    cf.hour=h2
-                    cf.min=m2
-                    cf.sec=s2
                     if (maincache.stoped){
                         timer_renderchange()
                         limupdate()
                     }
                 }
             }
-            function timeLimitArrange(render=true){
+            function timeLimitArrange(render=true,cfedit=false){
                 const he=setel.timelimit_h
                 const me=setel.timelimit_m
                 const se=setel.timelimit_s
@@ -1979,23 +2035,43 @@ Copyright (c) 2026 seed
                 const m=Number(me.value)
                 const s=Number(se.value)
                 const score=h*3600+m*60+s
-                if (cf.active===3){
+                if (cf.active===3||(!maincache.stoped&&maincache.ractive===3)){
                     he.value=Math.trunc(score/3600)
                     me.value=Math.trunc(score%3600/60)
                     se.value=score%60
-                }else if (cf.active===2){
+                    if (cfedit){
+                        cf.hour=Math.trunc(score/3600)
+                        cf.min=Math.trunc(score%3600/60)
+                        cf.sec=score%60
+                    }
+                }else if (cf.active===2||(!maincache.stoped&&maincache.ractive===2)){
                     he.value=0
                     me.value=Math.trunc(score/60)
                     se.value=score%60
-                }else if (cf.active===0){
+                    if (cfedit){
+                        cf.hour=0
+                        cf.min=Math.trunc(score/60)
+                        cf.sec=score%60
+                    }
+                }else if (cf.active===0||(!maincache.stoped&&maincache.ractive===0)){
                     if (h===0){
                         he.value=0
                         me.value=Math.trunc(score/60)
                         se.value=score%60
+                        if (cfedit){
+                            cf.hour=0
+                            cf.min=Math.trunc(score/60)
+                            cf.sec=score%60
+                        }
                     }else{
                         he.value=Math.trunc(score/3600)
                         me.value=Math.trunc(score%3600/60)
                         se.value=score%60
+                        if (cfedit){
+                            cf.hour=Math.trunc(score/3600)
+                            cf.min=Math.trunc(score%3600/60)
+                            cf.sec=score%60
+                        }
                     }
                 }
                 if (render){
@@ -2316,7 +2392,7 @@ Copyright (c) 2026 seed
                 if (c.fontclass!=null){
                     cf.fontclass=c.fontclass
                 }
-                timer.grtop.classList.remove("mahg-actv","roboto-actv","mono-actv","arial-actv","notojp-actv","sans-actv")
+                timer.grtop.classList.remove("mahg-actv","roboto-actv","arial-actv","notojp-actv","sans-actv","mono-actv","serif-actv","sysui-actv")
                 timer.grtop.classList.add(cf.fontclass)
                 setel.font.timerfont.value=cf.fontclass
                 if (c.usesoundcode!=null){

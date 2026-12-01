@@ -9,7 +9,7 @@ Copyright (c) 2026 seed
         <meta charset=utf-8>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content="色々な機能が備わったWebタイマーです。" />
-        <title>Online Digital Timer v1.18.0</title>
+        <title>Online Digital Timer v1.19.0</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://seedfont.github.io" crossorigin />
@@ -26,7 +26,7 @@ Copyright (c) 2026 seed
             body{
                 max-width:100%;
                 min-height:100vh;
-                font-family:sans-serif;
+                font-family:'Noto Sans JP',sans-serif;
                 margin:0px;
             }
             .boldtext{
@@ -311,11 +311,80 @@ Copyright (c) 2026 seed
             .el_gr_01[disabled] > sp-e > span > svg{
                 opacity:0.5;
             }
+
+            .loadspinner_top{
+                width:100%;
+                height:100%;
+                position:fixed;
+                top:0;
+                left:0;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                flex-wrap:wrap;
+                backdrop-filter:blur(4px);
+            }
+            .loadspinner_main{
+                width:calc(48px * 4);
+                height:calc(48px * 4);
+                display:inline-block;
+            }
+            .loadspinner{
+                width:100%;
+                height:100%;
+                animation:loadspinner-rotate 2s linear infinite;
+            }
+            .loadspinner_path{
+                stroke-linecap:round;
+                animation:loadspinner-dash 1.5s ease-in-out infinite,loadspinner-color 6s ease-in-out infinite;
+            }
+            @keyframes loadspinner-rotate{
+                100%{
+                    transform:rotate(360deg)
+                }
+            }
+            @keyframes loadspinner-dash{
+                0%{
+                    stroke-dasharray:1,150;
+                    stroke-dashoffset:0;
+                }
+                50%{
+                    stroke-dasharray:90,150;
+                    stroke-dashoffset:-35;
+                }
+                100%{
+                    stroke-dasharray:90,150;
+                    stroke-dashoffset:-124;
+                }
+            }
+            @keyframes loadspinner-color{
+                0%,100%{
+                    stroke:#4285f4;
+                }
+                25%{
+                    stroke:#ea4335;
+                }
+                50%{
+                    stroke:#fbbc05;
+                }
+                75%{
+                    stroke:#34a853;
+                }
+            }
         </style>
     </head>
     <body>
         <div>
             <div id="timer_alltop">
+                <div class="loadspinner_top" id="loadspinner" style="display:none">
+                    <div class="loadspinner_main">
+                        <svg class="loadspinner" viewBox="0 0 50 50">
+                            <circle class="loadspinner_path" cx=25 cy=25 r=20 fill="none" stroke-width="4" />
+                        </svg>
+                        <span style="padding-left:32px;font-size:20px;padding-bottom:16px;">File Loading...</span>
+                        <button class="btnsmall" style="margin-left:48px;font-size:12px;display:none" id="loadspinner_skip">スキップする</button>
+                    </div>
+                </div>
                 <div id="timer_view">
                     <div id="timer_grtop" class="mahg-actv">
                         <span id="timer_top" class="boldtext active3 lastlen2"><span id="timer_hour">00</span><span id="hour_min_join"><sp-e s=8 mirror>:</sp-e></span><span id="timer_minute">00</span><span id="min_sec_join"><sp-e s=8 mirror>:</sp-e></span><span id="timer_second">00</span></span>
@@ -342,7 +411,7 @@ Copyright (c) 2026 seed
                         <button onclick="btnpress('.qm1,.qm2');template_lim(0,1,0,true)" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>+1分</button>
                         <button onclick="btnpress('.qm1,.qm2');template_lim(0,5,0,true)" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>+5分</button>
                         <button onclick="btnpress('.qm1,.qm2');template_lim(0,10,0,true)" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>+10分</button>
-                        <button onclick="timer_renderchange();" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>表記更新</button>
+                        <button onclick="btnpress('.qm1,.qm2');timer_renderchange();" class="btnsmall qm2 miniquick" style="display:auto" enableAuto>表記更新</button>
                     </span>
                 </div>
             </div>
@@ -584,7 +653,7 @@ Copyright (c) 2026 seed
                 <div id="about_top" class="maindialog">
                     <p>About - Online Digital Timer</p>
                     <p> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </p>
-                    <p>Online Digital Timer v1.17.0</p>
+                    <p>Online Digital Timer v1.19.0</p>
                     <details>
                         <summary>公式公開URL</summary>
                         <p><a href="https://ks-seed0310.github.io/timer1/timer1/latest.html" rel="noopener noreferer" target="_blank">https://ks-seed0310.github.io/timer1/timer1/latest.html</a></p>
@@ -906,6 +975,15 @@ Copyright (c) 2026 seed
                                     </ul>
                                 </details>
                             </li>
+                            <li>
+                                <details>
+                                    <summary>v1.19.0 【Now Loading】</summary>
+                                    <ul>
+                                        <li><p>ローディングスピナー追加</p></li>
+                                        <li><p>v1.18.0の演算バグ修正</p></li>
+                                    </ul>
+                                </details>
+                            </li>
                         </ul>
                     </details>
                     <p> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </p>
@@ -938,9 +1016,29 @@ Copyright (c) 2026 seed
         </div>
         <script src="timer_offline.js"></script>
         <script>
+            const g=_=>document.getElementById(_)
+            const gc=_=>document.getElementsByClassName(_)
+            const loadspinnerel={
+                top:g("loadspinner"),
+                skip:g("loadspinner_skip"),
+            }
+            function loadspinner_visible(skip_visible=true,skip_visible_time_ms=7500){
+                loadspinnerel.top.style.display="flex"
+                loadspinnerel.skip.style.display="none"
+                return skip_visible?setTimeout(()=>{
+                    loadspinnerel.skip.style.display="block"
+                },skip_visible_time_ms):true
+            }
+            function loadspinner_hidden(){
+                loadspinnerel.top.style.display="none"
+                loadspinnerel.skip.style.display="none"
+            }
+            loadspinnerel.skip.addEventListener("click",e=>{
+                loadspinner_hidden()
+            })
             //最初の方にタイマー非依存処理を書いておく。
             const constant={
-                title:"Online Digital Timer v1.18.0",
+                title:"Online Digital Timer v1.19.0",
                 titlechange_add2_ts:{
                     none:["",""],
                     ltgt:["<",">"],
@@ -1180,8 +1278,6 @@ Copyright (c) 2026 seed
             }
             customElements.define("sp-e",HTMLSpaceElement)
 
-            const g=_=>document.getElementById(_)
-            const gc=_=>document.getElementsByClassName(_)
             const timer={
                 alltop:g("timer_alltop"),
                 grtop:g("timer_grtop"),
@@ -1400,13 +1496,14 @@ Copyright (c) 2026 seed
             }
             function timer_cdsound(time){
                 //const t=Math.round(time)
-                const t=cdround(time,cf.countdown_sec,0)
+                const t=cdround(time,cf.countdown_sec,0.5)
                 if (cf.countdownSoundActive&&maincache.cdnotplayed.includes(t)){
                     maincache.cdnotplayed.splice(maincache.cdnotplayed.indexOf(t),1)
                     playsound(sounds.countdown1)
                 }
-                if (maincache.panotplayed.includes(t)){
-                    maincache.panotplayed.splice(maincache.panotplayed.indexOf(t),1)
+                const pt=Math.round(time)
+                if (maincache.panotplayed.includes(pt)){
+                    maincache.panotplayed.splice(maincache.panotplayed.indexOf(pt),1)
                     playsound(sounds[cf.usepresoundcode])
                 }
             }
@@ -2323,7 +2420,8 @@ Copyright (c) 2026 seed
             soundsOfflinePackage.countdown1="data:audio/wav;base64,UklGRrQbAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YZAbAAAAABUAVAC6AEMB6gGnAnIDQgQOBcwFcgb3BlIHewdrBx4HkQbBBbAEYAPVARcAL/4l/Ab63/e+9bLzyfET8J7udu2o7D7sQOy07J3t/e7Q8BLzuvW/+BH8ov9fAzYHEAvXDnYS1hXhGIMbqB1AHzwgkyA7IDAfcx0GG/IXQhQGEFALNwbTAEL7nvUG8JvqeuXB4I/c/Ngh1hLU4NKX0j/T2tRl19naKd9D5BDqdfBT94j+7wViDbgUyxtyIoco5y1xMgg2lDgCOkQ6UzkuN9szZS/eKV4jBBzzE1ELSwIQ+c3vteb43cjVUc6/xzjC373Puh+53bgQuri8zcBAxvnM2tS+3Xnn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVJEMcauiTuLTU2YT1QQ+FH/UqVTJ9MG0sSSJNDtT2XNl4uNSVKG9IQAwYV+0DwvOXB24LSL8rzwvS8UbghtXazWLPItL63K7z4wQbJMtFR2jPkpe5y+V8ENw/AGcMjDS1tNbg8x0J9R79KfkywTFRLcUgWRFo+Wzc8LykmTxzjERoHLfxS8cTmudxl0/jKn8N+vbe4YbWPs0mzkrRht6m7VMFEyFXQXtkv45XtW/hIAyQOtxjKIiksojQKPDtCFEd9SmNMvUyIS8xIlkT8Phw4GDAbJ1Md8xIwCET9ZvLN57PdStTEy03EDL4huaa1rLM+s1+0CLcru7TAhcd7z23YLOKG7ET3MAIQDa4X0CFCK9UzWjusQalGN0pETMZMuUsjSRJFmz/aOPEwCyhVHgIURwlc/nrz2Oiu3jLVk8z/xJ2+j7nutc2zN7MwtLO2sboXwMnGo85+1yrhd+su9hgB/AuiFtMgWioFM6c6GUE5Ru1JIUzLTOZLd0mLRTZAlDnIMfkoVh8QFVwKdP+O9OTpq98b1mTNtMUyvwC6OrbyszSzBrRhtjq6fb8Pxs7NkdYr4GrqGfUAAOcKlhXVH28pMjLxOYNAxkWfSfpLzEwOTMZJAEbOQEw6nDLlKVUgHBZyC4wApPXw6qrgB9c4zmzGyr91uom2GrQ1s9+zE7bHuee+WcX7zKbVLd9e6QT06P7SCYkU1h6CKF0xNznpP09FTUnQS8lMM0wSSnFGY0EBO20zzipSISgXhgykAbn2/uur4fXXD88mx2XA7rrdtke0OrO8s8m1V7lUvqbEK8y+1DDeUujw8tD9vAh6E9QdkyeFMHs4TD/VRPhIoUvCTFRMWkrfRvRBszs8NLYrTSIzGJoNvALQ9w3treLl2OjP5McEwWq7NLd4tEOznbODtey4xb32w17L19M23Unn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVJEMcauiTuLTU2YT1QQ+FH/UqVTJ9MG0sSSJNDtT2XNl4uNSVKG9IQAwYV+0DwvOXB24LSL8rzwvS8UbghtXazWLPItL63K7z4wQbJMtFR2jPkpe5y+V8ENw/AGcMjDS1tNbg8x0J9R79KfkywTFRLcUgWRFo+Wzc8LykmTxzjERoHLfxS8cTmudxl0/jKn8N+vbe4YbWPs0mzkrRht6m7VMFEyFXQXtkv45XtW/hIAyQOtxjKIiksojQKPDtCFEd9SmNMvUyIS8xIlkT8Phw4GDAbJ1Md8xIwCET9ZvLN57PdStTEy03EDL4huaa1rLM+s1+0CLcru7TAhcd7z23YLOKG7ET3MAIQDa4X0CFCK9UzWjusQalGN0pETMZMuUsjSRJFmz/aOPEwCyhVHgIURwlc/nrz2Oiu3jLVk8z/xJ2+j7nutc2zN7MwtLO2sboXwMnGo85+1yrhd+su9hgB/AuiFtMgWioFM6c6GUE5Ru1JIUzLTOZLd0mLRTZAlDnIMfkoVh8QFVwKdP+O9OTpq98b1mTNtMUyvwC6OrbyszSzBrRhtjq6fb8Pxs7NkdYr4GrqGfUAAOcKlhXVH28pMjLxOYNAxkWfSfpLzEwOTMZJAEbOQEw6nDLlKVUgHBZyC4wApPXw6qrgB9c4zmzGyr91uom2GrQ1s9+zE7bHuee+WcX7zKbVLd9e6QT06P7SCYkU1h6CKF0xNznpP09FTUnQS8lMM0wSSnFGY0EBO20zzipSISgXhgykAbn2/uur4fXXD88mx2XA7rrdtke0OrO8s8m1V7lUvqbEK8y+1DDeUujw8tD9vAh6E9QdkyeFMHs4TD/VRPhIoUvCTFRMWkrfRvRBszs8NLYrTSIzGJoNvALQ9w3treLl2OjP5McEwWq7NLd4tEOznbODtey4xb32w17L19M23Unn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVJEMcauiTuLTU2YT1QQ+FH/UqVTJ9MG0sSSJNDtT2XNl4uNSVKG9IQAwYV+0DwvOXB24LSL8rzwvS8UbghtXazWLPItL63K7z4wQbJMtFR2jPkpe5y+V8ENw/AGcMjDS1tNbg8x0J9R79KfkywTFRLcUgWRFo+Wzc8LykmTxzjERoHLfxS8cTmudxl0/jKn8N+vbe4YbWPs0mzkrRht6m7VMFEyFXQXtkv45XtW/hIAyQOtxjKIiksojQKPDtCFEd9SmNMvUyIS8xIlkT8Phw4GDAbJ1Md8xIwCET9ZvLN57PdStTEy03EDL4huaa1rLM+s1+0CLcru7TAhcd7z23YLOKG7ET3MAIQDa4X0CFCK9UzWjusQalGN0pETMZMuUsjSRJFmz/aOPEwCyhVHgIURwlc/nrz2Oiu3jLVk8z/xJ2+j7nutc2zN7MwtLO2sboXwMnGo85+1yrhd+su9hgB/AuiFtMgWioFM6c6GUE5Ru1JIUzLTOZLd0mLRTZAlDnIMfkoVh8QFVwKdP+O9OTpq98b1mTNtMUyvwC6OrbyszSzBrRhtjq6fb8Pxs7NkdYr4GrqGfUAAOcKlhXVH28pMjLxOYNAxkWfSfpLzEwOTMZJAEbOQEw6nDLlKVUgHBZyC4wApPXw6qrgB9c4zmzGyr91uom2GrQ1s9+zE7bHuee+WcX7zKbVLd9e6QT06P7SCYkU1h6CKF0xNznpP09FTUnQS8lMM0wSSnFGY0EBO20zzipSISgXhgykAbn2/uur4fXXD88mx2XA7rrdtke0OrO8s8m1V7lUvqbEK8y+1DDeUujw8tD9vAh6E9QdkyeFMHs4TD/VRPhIoUvCTFRMWkrfRvRBszs8NLYrTSIzGJoNvALQ9w3treLl2OjP5McEwWq7NLd4tEOznbODtey4xb32w17L19M23Unn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVJEMcauiTuLTU2YT1QQ+FH/UqVTJ9MG0sSSJNDtT2XNl4uNSVKG9IQAwYV+0DwvOXB24LSL8rzwvS8UbghtXazWLPItL63K7z4wQbJMtFR2jPkpe5y+V8ENw/AGcMjDS1tNbg8x0J9R79KfkywTFRLcUgWRFo+Wzc8LykmTxzjERoHLfxS8cTmudxl0/jKn8N+vbe4YbWPs0mzkrRht6m7VMFEyFXQXtkv45XtW/hIAyQOtxjKIiksojQKPDtCFEd9SmNMvUyIS8xIlkT8Phw4GDAbJ1Md8xIwCET9ZvLN57PdStTEy03EDL4huaa1rLM+s1+0CLcru7TAhcd7z23YLOKG7ET3MAIQDa4X0CFCK9UzWjusQalGN0pETMZMuUsjSRJFmz/aOPEwCyhVHgIURwlc/nrz2Oiu3jLVk8z/xJ2+j7nutc2zN7MwtLO2sboXwMnGo85+1yrhd+su9hgB/AuiFtMgWioFM6c6GUE5Ru1JIUzLTOZLd0mLRTZAlDnIMfkoVh8QFVwKdP+O9OTpq98b1mTNtMUyvwC6OrbyszSzBrRhtjq6fb8Pxs7NkdYr4GrqGfUAAOcKlhXVH28pMjLxOYNAxkWfSfpLzEwOTMZJAEbOQEw6nDLlKVUgHBZyC4wApPXw6qrgB9c4zmzGyr91uom2GrQ1s9+zE7bHuee+WcX7zKbVLd9e6QT06P7SCYkU1h6CKF0xNznpP09FTUnQS8lMM0wSSnFGY0EBO20zzipSISgXhgykAbn2/uur4fXXD88mx2XA7rrdtke0OrO8s8m1V7lUvqbEK8y+1DDeUujw8tD9vAh6E9QdkyeFMHs4TD/VRPhIoUvCTFRMWkrfRvRBszs8NLYrTSIzGJoNvALQ9w3treLl2OjP5McEwWq7NLd4tEOznbODtey4xb32w17L19M23Unn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVJEMcauiTuLTU2YT1QQ+FH/UqVTJ9MG0sSSJNDtT2XNl4uNSVKG9IQAwYV+0DwvOXB24LSL8rzwvS8UbghtXazWLPItL63K7z4wQbJMtFR2jPkpe5y+V8ENw/AGcMjDS1tNbg8x0J9R79KfkywTFRLcUgWRFo+Wzc8LykmTxzjERoHLfxS8cTmudxl0/jKn8N+vbe4YbWPs0mzkrRht6m7VMFEyFXQXtkv45XtW/hIAyQOtxjKIiksojQKPDtCFEd9SmNMvUyIS8xIlkT8Phw4GDAbJ1Md8xIwCET9ZvLN57PdStTEy03EDL4huaa1rLM+s1+0CLcru7TAhcd7z23YLOKG7ET3MAIQDa4X0CFCK9UzWjusQalGN0pETMZMuUsjSRJFmz/aOPEwCyhVHgIURwlc/nrz2Oiu3jLVk8z/xJ2+j7nutc2zN7MwtLO2sboXwMnGo85+1yrhd+su9hgB/AuiFtMgWioFM6c6GUE5Ru1JIUzLTOZLd0mLRTZAlDnIMfkoVh8QFVwKdP+O9OTpq98b1mTNtMUyvwC6OrbyszSzBrRhtjq6fb8Pxs7NkdYr4GrqGfUAAOcKlhXVH28pMjLxOYNAxkWfSfpLzEwOTMZJAEbOQEw6nDLlKVUgHBZyC4wApPXw6qrgB9c4zmzGyr91uom2GrQ1s9+zE7bHuee+WcX7zKbVLd9e6QT06P7SCYkU1h6CKF0xNznpP09FTUnQS8lMM0wSSnFGY0EBO20zzipSISgXhgykAbn2/uur4fXXD88mx2XA7rrdtke0OrO8s8m1V7lUvqbEK8y+1DDeUujw8tD9vAh6E9QdkyeFMHs4TD/VRPhIoUvCTFRMWkrfRvRBszs8NLYrTSIzGJoNvALQ9w3treLl2OjP5McEwWq7NLd4tEOznbODtey4xb32w17L19M23Unn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVJEMcauiTuLTU2YT1QQ+FH/UqVTJ9MG0sSSJNDtT2XNl4uNSVKG9IQAwYV+0DwvOXB24LSL8rzwvS8UbghtXazWLPItL63K7z4wQbJMtFR2jPkpe5y+V8ENw/AGcMjDS1tNbg8x0J9R79KfkywTFRLcUgWRFo+Wzc8LykmTxzjERoHLfxS8cTmudxl0/jKn8N+vbe4YbWPs0mzkrRht6m7VMFEyFXQXtkv45XtW/hIAyQOtxjKIiksojQKPDtCFEd9SmNMvUyIS8xIlkT8Phw4GDAbJ1Md8xIwCET9ZvLN57PdStTEy03EDL4huaa1rLM+s1+0CLcru7TAhcd7z23YLOKG7ET3MAIQDa4X0CFCK9UzWjusQalGN0pETMZMuUsjSRJFmz/aOPEwCyhVHgIURwlc/nrz2Oiu3jLVk8z/xJ2+j7nutc2zN7MwtLO2sboXwMnGo85+1yrhd+su9hgB/AuiFtMgWioFM6c6GUE5Ru1JIUzLTOZLd0mLRTZAlDnIMfkoVh8QFVwKdP+O9OTpq98b1mTNtMUyvwC6OrbyszSzBrRhtjq6fb8Pxs7NkdYr4GrqGfUAAOcKlhXVH28pMjLxOYNAxkWfSfpLzEwOTMZJAEbOQEw6nDLlKVUgHBZyC4wApPXw6qrgB9c4zmzGyr91uom2GrQ1s9+zE7bHuee+WcX7zKbVLd9e6QT06P7SCYkU1h6CKF0xNznpP09FTUnQS8lMM0wSSnFGY0EBO20zzipSISgXhgykAbn2/uur4fXXD88mx2XA7rrdtke0OrO8s8m1V7lUvqbEK8y+1DDeUujw8tD9vAh6E9QdkyeFMHs4TD/VRPhIoUvCTFRMWkrfRvRBszs8NLYrTSIzGJoNvALQ9w3treLl2OjP5McEwWq7NLd4tEOznbODtey4xb32w17L19M23Unn3PG4/KUHaxLRHKImqy+8N6w+V0SfSG5Lt0xxTJ9KSUeCQmE8CDWbLEcjPBmuDtMD5vgd7rHj19nE0KXIpsHqu4+3rLRQs4KzQbWDuDm9SMOTyvPSPdxA5snwofuOBlsRzRuvJc4u+jYIPtVDQkg4S6hMikzfSq9HDEMNPdE1fi0/JEQawA/rBP35Lu+25MvaotFpyUvCbbzut+W0YbNrswO1H7iwvJ/Cy8kS0kbbOeW374n6dwVDELIajySnLcs10zyZQgJH+ElsS1hLvkmnRiRCTjxFNS0tMSSBGlAQ0gU/+8zwseYh3U3UY8yKxea/k7umuCy3LreouJO73r9yxTHM9tOa3O3lwO/f+RUELQ70Fzchxil1MR44nj3bQb5EPEZMRu9EL0IaPsc4UzLfKpMimxknEGcGj/zQ8l7paeAg2K3QNcrZxLXA3L1dvD28fL0SwPLDBckxz1TWSd7l5vvvXfnYAjwMWBX+HQEmNy19M7M4vjyKPwtBOkEWQKg9/DkoNUQvcSjTIJIY2Q/WBrn9r/Tp65Lj19ve1MvOvcnNxQ7DjcFRwVrCocQayLHMTdLR2BrgAOhc8AD5wAFuCt8S5RpYIhIp8S7XM6w3XDrbOyM8MzsSOcs1cDEaLOUl8R5kF2YPIAe+/mv2Ue6b5nHf99hN05HO2co5yLzGasZCxz/JVsx10IbVbdsM4kDp4fDJ+M0AxQiIEOwXzR4HJXoqDC+lMjQ1rTYJN0c2bTSGMaEt1Cg5I+4cExbODkUHnv8C+JfwhOnu4vXcuddT09nPXc3qy4bLM8zqzaTQT9TZ2CjeIOSi6ovxt/gAAEAHUw4UFV8bFSEZJlIqqy0UMIAx6zFSMbsvLi27KXMlbyDJGp8UEg5EB1gAdPm68kzsTeba4A/cBNjN1HrSFdGl0CvRo9IE1UHYR9wB4VXmKOxa8sv4WP/gBUIMXBIPGD4dzyGrJb8o+ypWLMosVSz8KsUovyX5IYgdhBgIEzENHgfuAML6ufTz7o3po+RO4KLcs9mO1z3Wx9Us1mjXdtlI3M7f9+Or6NHtTfMD+db+pQRUCsYP3hSCGZwdFiHgI+wlMCeoJ1InMCZLJK0hZB6DGh8WThEsDNIGXgHr+5b2efGv7FHodeQt4YremNxh2+naMts53PjdZOBw4wrnIOub72T0Yfl4/o4DighRDcsR4hWAGZUcEB/mIA8ihSJIIlohwR+GHbYaYReZE3IPAwtiBqgB7/xO+N3zsu/k64TopeVS45nhgOAM4D/gFeGK4pXkKuc66rXtifGg9eT5Qf6cAuMG/grYDl4SfRUnGE8a6xvyHGIdOR15HCcbSxnwFiQU9BB0DbUJzAXNAc/94vke9pbyWu977AjqC+iP5prlL+VQ5fvlLOfa6Pzqhu1q8Jjz//aM+i7+0AFhBc4IBQz2DpMRzxOfFfoW3BdAGCUYjhd+Fv0UEhPKEDEOVAtFCBIFzQGJ/lP7PvhZ9bPyWPBV7rPseeut6lHqZurr6tvrMu3l7u3wPfPI9YH4WftB/igBAwTABlIJrAvCDYwP/xAWEswSHxMOE5oSyBGcEB0PVg1OCxMJsQYzBKgBHf+f/Dr6/Pfu9Rz0jvJK8Vfwue9w73/v4++Z8Jzx5vJv9C72Gfgn+kr8ef6mAMkC1AS/Bn8IDApfC3EMPw3EDQEO8w2eDQMNKAwSC8YJTgiyBvkELwNdAY3/x/0U/H76DPnF96/2z/Uo9bz0jfSb9OP0Y/UY9v32C/g9+Yz67/tg/db+SQCzAQwDTQRwBXAGSAf1B3UIxQjlCNcImggzCKMH8AYdBjAFLwQgAwcC7QDX/8r+y/3f/Az8VPu6+kH66/m4+af5uPnq+Tr6pfop+8H7afwe/dr9mv5Z/xIAwwBnAf0BgALwAkkDjQO5A84DzgO5A5ADVgMOA7kCWwL2AY0BIwG7AFgA/P+o/17/H//s/sb+rf6h/qD+qf68/tf+9/4c/0P/av+Q/7P/0P/o//j/AAA=";
             async function onloadifee(loaddata){
                 cf_reset()
-                if(!maincache.soundLoaded){clockSoundLoad().then(ev=>maincache.soundLoaded=true)}//Async関数だけど非同期で処理を回す
+                loadspinner_visible()
+                if(!maincache.soundLoaded){clockSoundLoad().then(ev=>{maincache.soundLoaded=true;loadspinner_hidden()})}//Async関数だけど非同期で処理を回す
                 const c=(function(){
                     if (loaddata){
                         if (typeof loaddata==="object"){

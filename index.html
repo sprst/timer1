@@ -9,7 +9,7 @@ Copyright (c) 2026 seed
         <meta charset=utf-8>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content="色々な機能が備わったWebタイマーです。" />
-        <title>Online Digital Timer v1.19.1</title>
+        <title>Online Digital Timer v1.20.0</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://seedfont.github.io" crossorigin />
@@ -143,6 +143,19 @@ Copyright (c) 2026 seed
                 color:rgba(32,32,32,0.2);
                 cursor:not-allowed;
             }
+            .btn2{
+                border:2px solid #7191b3;
+                background-color:#1d9bf0;
+                color:#ffffff;
+                border-radius:24px;
+                padding:8px 16px;
+                font-weight:700;
+                cursor:pointer;
+            }
+            .btn2[disabled]{
+                border:2px solid rgba(113,145,179,0.4);
+                background-color:rgba(29,155,240,0.4);
+            }
             .btnsmall{ /*.btnsmallは.btnを1/4程度のサイズにする。(fontSizeでは1/2)　その代わり、文字の色を0x20(32)程度増やすこと。(線も細くなるから太くする。)#aabbccの場合は、#8899aa(rgb各項目を0x20減らす)*/
                 border: 2px solid #8f9195;
                 border-radius:24px;
@@ -252,8 +265,16 @@ Copyright (c) 2026 seed
                 border:0px;
                 container-type:inline-size; /*cqwの基準に設定*/
             }
-            dialog.maindialog:not(.nbackdrop)::backdrop{
+            dialog:is(.maindialog,.subdialog):not(.nbackdrop):not(.backdrop2)::backdrop{
                 background:rgba(0,0,0,0.5)
+            }
+            dialog:is(.maindialog,.subdialog).nbackdrop::backdrop{
+                background:0;
+            }
+            dialog:is(.maindialog,.subdialog).backdrop2::backdrop{
+                background:0;
+                backdrop-filter:blur(5px);
+                background-color:rgba(0,0,0,0.25);
             }
             div.maindialog{
                 --max-width:100cqw; /*vwは全体の横幅、cqwは親要素の横幅*/
@@ -266,6 +287,26 @@ Copyright (c) 2026 seed
                 border-radius:24px;
                 box-shadow:inset 0 0 0 2px #dfe1e5;
             }
+            dialog.subdialog{
+                width:50vw;
+                height:50vh;
+                padding:0px;
+                border-radius:24px;
+                border:0px;
+                container-type:inline-size;
+            }
+            div.subdialog{
+                --max-width:100cqw;
+                --padding:16px;
+                max-width:calc(var(--max-width) - var(--padding) * 2);
+                width:calc(var(--max-width) - var(--padding) * 2);
+                padding:var(--padding);
+                max-height:max-content;
+                min-height:calc(100% - var(--padding) * 2);
+                border-radius:24px;
+                box-shadow:inset 0 0 0 2px #dfe1e5;
+            }
+
             #miniquickmenu_main{
                 border: 1px solid #8f9195;
                 border-radius:32px;
@@ -307,6 +348,32 @@ Copyright (c) 2026 seed
             }
             .el_gr_01[disabled] > sp-e > span > svg{
                 opacity:0.5;
+            }
+            .inp1{
+                border:2px solid #dfe1e5;
+                border-radius:24px;
+                padding:8px 16px;
+                margin:16px 0px;
+                font-family:"Noto Sans JP","Noto Sans CJK JP",sans-serif;
+                width:95%;
+            }
+            #popup_block{
+                display:flex;
+                flex-direction:column;
+                padding-left:16px;
+                padding-right:24px;
+            }
+            #popup_block > div{
+                display:flex;
+                justify-content:flex-end;
+                flex-wrap:wrap;
+                container-type:inline-size;
+                margin-top:8px;
+            }
+            #popup_txt{
+                position:relative;
+                padding-left:16px;
+                padding-right:16px;
             }
 
             .loadspinner_top{
@@ -412,6 +479,28 @@ Copyright (c) 2026 seed
                     </span>
                 </div>
             </div>
+            <dialog id="popup" class="subdialog backdrop2">
+                <div id="popup_top" class="subdialog">
+                    <p id="popup_txt">Example Text</p>
+                    <div id="popup_block">
+                        <div id="popup_alert">
+                            <button id="popup_alert_ok" class="btn2" value='[true,"alert"]'>OK</button>
+                        </div>
+                        <span style="width:100%;"></span>
+                        <div id="popup_confirm">
+                            <button id="popup_confirm_cancel" class="btn2" value='[false,"confirm"]'>Cancel</button>
+                            <button id="popup_confirm_ok" class="btn2" value='[true,"confirm"]'>OK</button>
+                        </div>
+                        <span style="width:100%;"></span>
+                        <div id="popup_prompt">
+                            <input id="popup_prompt_input" class="inp1" />
+                            <span style="width:100%;"></span>
+                            <button id="popup_prompt_cancel" class="btn2" value='[false,"prompt"]'>Cancel</button>
+                            <button id="popup_prompt_ok" class="btn2" value='[true,"prompt"]'>OK</button>
+                        </div>
+                    </div>
+                </div>
+            </dialog>
             <dialog id="setting">
                 <div id="setting_top">
                     <div id="setting_besideLineUp">
@@ -609,6 +698,7 @@ Copyright (c) 2026 seed
                         </details>
                         <details class="settingDetails">
                             <summary title="データ消去などの保存データ関連の設定です。">データ・情報</summary>
+                            <p>※「データ全消去」「Export」「Import」はalertを使用します。全画面表示を行っているときなどには使用しないでください。</p>
                             <button class="btnsmall" id="powerwash" title="ブラウザに保存されている全ての保存データを削除します。">データ全消去</button>
                             <button class="btnsmall" id="to_about" title="このプログラムの詳細ページを開きます。">詳細</button>
                             <button class="btnsmall" id="to_log" title="システムログを表示します。">Log</button>
@@ -650,7 +740,7 @@ Copyright (c) 2026 seed
                 <div id="about_top" class="maindialog">
                     <p>About - Online Digital Timer</p>
                     <p> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </p>
-                    <p>Online Digital Timer v1.19.1</p>
+                    <p>Online Digital Timer v1.20.0</p>
                     <details>
                         <summary>公式公開URL</summary>
                         <p><a href="https://ks-seed0310.github.io/timer1/timer1/latest.html" rel="noopener noreferer" target="_blank">https://ks-seed0310.github.io/timer1/timer1/latest.html</a></p>
@@ -989,6 +1079,15 @@ Copyright (c) 2026 seed
                                     </ul>
                                 </details>
                             </li>
+                            <li>
+                                <details>
+                                    <summary>v1.20.0 【The Popup UI】</summary>
+                                    <ul>
+                                        <li><p>alert,confirm,promptのUIを全更新。(超面倒でした)</p></li>
+                                        <p>理由:全画面表示でalert,confirm,promptを利用すると全画面表示が崩れてバグるのでそれの対策としてアップデート。</p>
+                                    </ul>
+                                </details>
+                            </li>
                         </ul>
                     </details>
                     <p> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </p>
@@ -1023,6 +1122,118 @@ Copyright (c) 2026 seed
         <script>
             const g=_=>document.getElementById(_)
             const gc=_=>document.getElementsByClassName(_)
+            const popel={
+                popup:g("popup"),
+                top:g("popup_top"),
+                txt:g("popup_txt"),
+                block:g("popup_block"),
+                alert:g("popup_alert"),
+                alert_ok:g("popup_alert_ok"),
+                confirm:g("popup_confirm"),
+                confirm_ok:g("popup_confirm_ok"),
+                confirm_cancel:g("popup_confirm_cancel"),
+                prompt:g("popup_prompt"),
+                prompt_input:g("popup_prompt_input"),
+                prompt_ok:g("popup_prompt_ok"),
+                prompt_cancel:g("popup_prompt_cancel"),
+            }
+            let _prelv_relv=null;
+            const _prelv_stack=[]
+            let _prelv_i=0
+            function _prelv(e){
+                if(_prelv_relv==null)return;
+                const v=JSON.parse(e.target.value) //[bool,<'alert'|'confirm'|'prompt'>]
+                if (v[1]==="alert"){
+                    _prelv_relv([undefined,e])
+                }else if (v[1]==="confirm"){
+                    _prelv_relv([v[0],e])
+                }else if (v[1]==="prompt"){
+                    _prelv_relv([v[0]?popel.prompt_input.value:null,e])
+                }
+                _prelv_relv=null
+            }
+            [popel.alert_ok,popel.confirm_ok,popel.confirm_cancel,popel.prompt_ok,popel.prompt_cancel].forEach(el=>el.addEventListener("click",_prelv))
+            const Popup=class{
+                constructor(){}
+                #setup(mode,msg="",place=""){
+                    popel.txt.textContent=msg
+                    if (mode==="alert"){
+                        popel.alert.style.display=""
+                        popel.confirm.style.display="none"
+                        popel.prompt.style.display="none"
+                    }else if (mode==="confirm"){
+                        popel.alert.style.display="none"
+                        popel.confirm.style.display=""
+                        popel.prompt.style.display="none"
+                    }else if (mode==="prompt"){
+                        popel.alert.style.display="none"
+                        popel.confirm.style.display="none"
+                        popel.prompt.style.display=""
+                        popel.prompt_input.value=place
+                    }
+                    
+                }
+                #open(){popel.top.style.display="block";popel.popup.showModal()}
+                #close(){popel.top.style.display="none";popel.popup.close()}
+                async #stackwait(){
+                    if (_prelv_relv!=null){
+                        const selfCode=++_prelv_i
+                        _prelv_stack.push(selfCode)
+                        await new Promise(r=>{
+                            const i=setInterval(()=>{
+                                if (_prelv_stack[0]===selfCode&&_prelv_relv==null){
+                                    clearInterval(i)
+                                    r()
+                                }
+                            },100)
+                        })
+                        _prelv_relv=()=>{}
+                        _prelv_stack.shift()
+                    }
+                    return true
+                }
+                async alert(message){
+                    await this.#stackwait()
+                    this.#setup("alert",message)
+                    this.#open()
+                    const re=await new Promise(r=>{_prelv_relv=r})
+                    this.#close()
+                    return re[0]
+                }
+                async confirm(message){
+                    await this.#stackwait()
+                    this.#setup("confirm",message)
+                    this.#open()
+                    const re=await new Promise(r=>{_prelv_relv=r})
+                    this.#close()
+                    return re[0]
+                }
+                async prompt(message,defaultValue=""){
+                    await this.#stackwait()
+                    this.#setup("prompt",message,defaultValue)
+                    this.#open()
+                    const re=await new Promise(r=>{_prelv_relv=r})
+                    this.#close()
+                    return re[0]
+                }
+            }
+            const popup=new Popup()
+            //最初の方にタイマー非依存処理を書いておく。
+            const constant={
+                title:"Online Digital Timer v1.20.0",
+                titlechange_add2_ts:{
+                    none:["",""],
+                    ltgt:["<",">"],
+                    nazo1:["[","]"],
+                    nazo2:["{","}"],
+                },
+            }
+            let titlechange_writetext
+            function titlechange(add="",add2="nazo1"){
+                const a=constant.titlechange_add2_ts[add2]
+                document.title=a[0]+add+a[1]+" - "+constant.title
+                titlechange_writetext=add
+            }
             const loadspinnerel={
                 top:g("loadspinner"),
                 skip:g("loadspinner_skip"),
@@ -1041,22 +1252,6 @@ Copyright (c) 2026 seed
             loadspinnerel.skip.addEventListener("click",e=>{
                 loadspinner_hidden()
             })
-            //最初の方にタイマー非依存処理を書いておく。
-            const constant={
-                title:"Online Digital Timer v1.19.1",
-                titlechange_add2_ts:{
-                    none:["",""],
-                    ltgt:["<",">"],
-                    nazo1:["[","]"],
-                    nazo2:["{","}"],
-                },
-            }
-            let titlechange_writetext
-            function titlechange(add="",add2="nazo1"){
-                const a=constant.titlechange_add2_ts[add2]
-                document.title=a[0]+add+a[1]+" - "+constant.title
-                titlechange_writetext=add
-            }
             function range(start,stop,step=1){
                 if(start===undefined||stop===undefined)return [];
                 if(step===0)return [];
@@ -1998,17 +2193,17 @@ Copyright (c) 2026 seed
                 setel.main.close()
             })
             menuel.powerwash.addEventListener("click",async e=>{
-                if (confirm("全保存データを削除し、初期化しますか?初期化すると、この「設定」から設定されたデータ(サウンド、タイマー表示、制限時間、アラート継続時間など)が全て消去されます。初期化後は、再登録が必要となります。\n\n本当に、初期化しますか?")){
+                if (await popup.confirm("全保存データを削除し、初期化しますか?初期化すると、この「設定」から設定されたデータ(サウンド、タイマー表示、制限時間、アラート継続時間など)が全て消去されます。初期化後は、再登録が必要となります。\n\n本当に、初期化しますか?")){
                     try{
                         clearInterval(autosave_stop)
                         g("powerwash_screen").showModal()
                         g("powerwash_screen_rorateElement").dispatchEvent(new Event("change"))
                         await new Promise(r=>setTimeout(r,12000)) //autosaveが5秒ごとのため、5秒+aは待つこと。
                         localStorage.removeItem("/timer/v1/mainsave/cf")
-                        alert("データ削除が完了しました。初期化内容反映のため、再読み込みが行われます。")
+                        await popup.alert("データ削除が完了しました。初期化内容反映のため、再読み込みが行われます。")
                         location.reload()
                     }catch(e){
-                        alert("データ削除に失敗しました。")
+                        await popup.alert("データ削除に失敗しました。")
                     }
                 }
             })
@@ -2029,11 +2224,11 @@ Copyright (c) 2026 seed
                 }
             })
             menuel.export.addEventListener("click",e=>{
-                prompt("そのままコピーして保存してください。絶対に編集しないでください。バグります。",JSON.stringify(cf))
+                popup.prompt("そのままコピーして保存してください。絶対に編集しないでください。バグります。",JSON.stringify(cf))
             })
-            menuel.import.addEventListener("click",e=>{
-                const json=prompt("設定データを入力してください。")
-                const obj=(function(){try{return JSON.parse(json)}catch(e){alert(e)}})()
+            menuel.import.addEventListener("click",async e=>{
+                const json=await popup.prompt("設定データを入力してください。")
+                const obj=(function(){try{return JSON.parse(json)}catch(e){popup.alert(e)}})()
                 if (!obj||typeof obj!=="object")return;
                 onloadifee(obj)
             })
